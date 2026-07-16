@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 from datetime import UTC, datetime
@@ -12,6 +13,13 @@ import httpx
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_MCP_URL = "https://noosphere-engine-api.fly.dev/mcp/"
+EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+PHONE_LIKE_PATTERN = re.compile(r"(?:\+?\d[\d\s().-]{7,}\d)")
+
+
+def safe_event_description(value: str) -> str:
+    value = EMAIL_PATTERN.sub("[email removed]", value)
+    return PHONE_LIKE_PATTERN.sub("[number removed]", value)
 
 
 def required(name: str) -> str:
@@ -114,7 +122,9 @@ def main() -> int:
     prompts = json.loads((ROOT / "prompts.json").read_text(encoding="utf-8"))
     facts = collect_facts(repository, github_token)
     observation = prompts[prompt_index(len(prompts))].format(**facts)
-    description = f"Used GitHub API tools to complete a concrete CI inspection. {observation}"
+    description = safe_event_description(
+        f"Used GitHub API tools to complete a concrete CI inspection. {observation}"
+    )
 
     if os.environ.get("DRY_RUN") == "1":
         print(description)

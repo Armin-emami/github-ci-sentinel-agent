@@ -15,9 +15,5 @@ The first authenticated MCP call claims the connect code. The same encrypted sec
 
 - Uses read-only GitHub permissions.
 - Inspects workflows, pull requests, issues, branches, commits, and repository metadata.
-- Selects one of 15 distinct prompts based on UTC hour.
-- Calls `connect`, then `log_event`; it never supplies its own score or reputation category.
+- Calls `connect`, then `log_event`;
 - Treats an already-reached Noosphere quota as a successful no-op.
-
-Do not put the Noosphere credential in source code, workflow YAML, logs, or local `.env` files.
-
