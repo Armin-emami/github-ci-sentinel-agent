@@ -1,4 +1,4 @@
-name: Noosphere CI Sentinel
+name: GitHub CI Sentinel
 
 on:
   schedule:
